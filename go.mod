@@ -8,16 +8,16 @@ require (
 	github.com/matryer/moq v0.5.2
 	github.com/pkg/errors v0.9.1
 	github.com/rancher/lasso v0.2.9
-	github.com/rancher/wrangler/v3 v3.7.2
+	github.com/rancher/wrangler/v3 v3.7.3-rc.1
 	github.com/sirupsen/logrus v1.10.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/sync v0.24.0
 	golang.org/x/text v0.43.0
 	golang.org/x/tools v0.51.0
-	k8s.io/api v0.36.6
-	k8s.io/apiextensions-apiserver v0.36.6
-	k8s.io/apimachinery v0.36.6
-	k8s.io/client-go v0.36.6
+	k8s.io/api v0.36.7
+	k8s.io/apiextensions-apiserver v0.36.7
+	k8s.io/apimachinery v0.36.7
+	k8s.io/client-go v0.36.7
 )
 
 require (
