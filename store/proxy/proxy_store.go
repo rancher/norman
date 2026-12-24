@@ -20,7 +20,7 @@ import (
 	"github.com/rancher/norman/types/values"
 	"github.com/sirupsen/logrus"
 	"golang.org/x/sync/errgroup"
-	"k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset"
+	"k8s.io/apiextensions-api/pkg/client/clientset/clientset"
 	"k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
@@ -80,7 +80,12 @@ func NewClientGetterFromConfig(config rest.Config) (ClientGetter, error) {
 		return nil, err
 	}
 
-	apiExtClient, err := clientset.NewForConfig(&dynamicConfig)
+	// The typed apiextensions client prefers protobuf, which the JSON-only dynamic
+	// serializer set above cannot decode, so let it use its own serializer.
+	apiExtConfig := dynamicConfig
+	apiExtConfig.NegotiatedSerializer = nil
+
+	apiExtClient, err := clientset.NewForConfig(&apiExtConfig)
 	if err != nil {
 		return nil, err
 	}
